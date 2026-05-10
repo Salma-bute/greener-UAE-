@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Traffic Management — UAE Smart Initiative</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1117;--navy:#0b1f3a;--blue:#1d4e8f;--sky:#3d7cc9;--sand:#c8a96e;--sand-light:#e8d5a3;--cream:#f7f4ee;--off-white:#faf9f6;--gray:#8a9aaa;--white:#ffffff;--red:#c0392b;--amber:#d4873a;--green-go:#27ae60;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{font-family:'Outfit',sans-serif;background:var(--off-white);color:var(--ink);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(11,31,58,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,169,110,0.2);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white);text-decoration:none;}
+.nav-brand span{color:var(--sand);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.6px;text-transform:uppercase;padding:8px 14px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,0.1);}
+.nav-links a.active{color:var(--sand);}
+
+/* HERO */
+.hero{height:85vh;min-height:620px;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1800&q=85') center/cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,31,58,0.98) 0%,rgba(11,31,58,0.5) 55%,rgba(11,31,58,0.15) 100%);}
+.hero-content{position:relative;z-index:1;padding:0 60px 80px;max-width:820px;}
+.breadcrumb{font-size:0.7rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.4);margin-bottom:20px;}
+.breadcrumb a{color:var(--sand);text-decoration:none;}
+.hero-tag{display:inline-block;background:var(--blue);color:var(--white);font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;margin-bottom:20px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.2rem);font-weight:300;color:var(--white);line-height:1.05;margin-bottom:22px;}
+.hero h1 em{font-style:italic;color:var(--sand-light);}
+.hero p{font-size:0.92rem;font-weight:300;color:rgba(255,255,255,0.6);line-height:1.85;max-width:540px;}
+
+/* LIVE DASHBOARD */
+.dashboard-section{background:var(--ink);padding:0 60px 80px;}
+.dashboard-title-row{display:flex;align-items:center;justify-content:space-between;padding:50px 0 36px;}
+.dashboard-title-row h2{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--white);}
+.dashboard-title-row h2 em{font-style:italic;color:var(--sand);}
+.live-badge{display:flex;align-items:center;gap:8px;font-size:0.72rem;font-weight:500;color:var(--green-go);letter-spacing:1px;text-transform:uppercase;}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--green-go);animation:pulse 1.8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.3);}}
+
+.roads-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px;}
+.road-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);padding:28px;transition:all 0.2s;}
+.road-card:hover{background:rgba(255,255,255,0.07);}
+.road-name{font-size:0.75rem;font-weight:500;color:rgba(255,255,255,0.5);letter-spacing:0.5px;margin-bottom:14px;text-transform:uppercase;}
+.road-status{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.status-bar{flex:1;height:4px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden;}
+.status-fill{height:100%;border-radius:2px;transition:width 2s ease;}
+.status-fill.red{background:var(--red);}
+.status-fill.amber{background:var(--amber);}
+.status-fill.green{background:var(--green-go);}
+.road-label{font-size:0.7rem;font-weight:600;letter-spacing:0.5px;}
+.road-label.red{color:var(--red);}
+.road-label.amber{color:var(--amber);}
+.road-label.green{color:var(--green-go);}
+.road-delay{font-size:0.8rem;color:rgba(255,255,255,0.35);margin-top:6px;}
+.road-delay strong{color:rgba(255,255,255,0.65);}
+
+/* PARKING */
+.parking-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.park-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.05);padding:28px;}
+.park-name{font-size:0.72rem;color:rgba(255,255,255,0.4);letter-spacing:0.5px;text-transform:uppercase;margin-bottom:16px;}
+.park-pct{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;line-height:1;margin-bottom:8px;}
+.park-pct.full{color:var(--red);}
+.park-pct.busy{color:var(--amber);}
+.park-pct.avail{color:var(--green-go);}
+.park-spots{font-size:0.75rem;color:rgba(255,255,255,0.35);}
+
+/* HOW IT WORKS */
+.how-section{padding:100px 60px;background:var(--navy);}
+.how-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:70px;}
+.how-header h2{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:300;color:var(--white);line-height:1.15;}
+.how-header h2 em{font-style:italic;color:var(--sand-light);}
+.how-header p{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.5);line-height:1.9;}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.process-step{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:40px 30px;position:relative;transition:all 0.3s;}
+.process-step:hover{background:rgba(255,255,255,0.08);transform:translateY(-4px);}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:3.5rem;font-weight:300;color:rgba(200,169,110,0.2);line-height:1;margin-bottom:20px;}
+.process-step h4{font-size:0.88rem;font-weight:600;color:var(--white);margin-bottom:12px;letter-spacing:0.3px;}
+.process-step p{font-size:0.78rem;font-weight:300;color:rgba(255,255,255,0.45);line-height:1.75;}
+
+/* IMPACT */
+.impact-section{display:grid;grid-template-columns:1fr 1fr;}
+.impact-img{overflow:hidden;height:540px;}
+.impact-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s;}
+.impact-img:hover img{transform:scale(1.04);}
+.impact-text{background:var(--blue);padding:90px 70px;display:flex;flex-direction:column;justify-content:center;}
+.impact-text h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:36px;}
+.metric-list{display:flex;flex-direction:column;gap:0;}
+.metric-item{padding:22px 0;border-top:1px solid rgba(255,255,255,0.15);display:grid;grid-template-columns:80px 1fr;gap:20px;align-items:center;}
+.metric-num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--sand-light);line-height:1;}
+.metric-info h4{font-size:0.82rem;font-weight:600;color:var(--white);margin-bottom:4px;}
+.metric-info p{font-size:0.77rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.6;}
+
+/* FOOTER */
+.page-footer{background:var(--ink);padding:50px 60px;display:flex;align-items:center;justify-content:space-between;}
+.page-footer p{font-size:0.78rem;color:rgba(255,255,255,0.35);}
+.footer-nav{display:flex;gap:24px;margin-bottom:16px;}
+.footer-nav a{font-size:0.75rem;color:rgba(255,255,255,0.5);text-decoration:none;letter-spacing:0.5px;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--sand);}
+.next-project{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.next-project .np-label{font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:4px;}
+.next-project .np-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);}
+.next-project .np-arrow{font-size:1.5rem;color:var(--sand);transition:transform 0.2s;}
+.next-project:hover .np-arrow{transform:translateX(6px);}
+
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){nav{padding:0 24px;}.nav-links{display:none;}.hero-content{padding:0 24px 60px;}.dashboard-section{padding:0 24px 60px;}.roads-grid{grid-template-columns:1fr;}.parking-grid{grid-template-columns:1fr 1fr;}.how-section{padding:60px 24px;}.how-header{grid-template-columns:1fr;gap:20px;}.process-grid{grid-template-columns:1fr 1fr;}.impact-section{grid-template-columns:1fr;}.impact-img{height:280px;}.impact-text{padding:60px 24px;}.page-footer{flex-direction:column;gap:30px;padding:40px 24px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="home.html" class="nav-brand">UAE <span>Smart</span> Initiative</a>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="food-waste2.html">Food Waste</a>
+    <a href="tourism2.html">Tourism</a>
+    <a href="traffic2.html" class="active">Traffic AI</a>
+    <a href="cyber2.html">Cybersecurity</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="home.html">Home</a> &nbsp;/&nbsp; Project 03</div>
+    <div class="hero-tag">Project 03 &mdash; Smart City</div>
+    <h1>AI Traffic<br><em>Management</em><br>for Dubai &amp; Sharjah</h1>
+    <p>A machine learning system that predicts traffic congestion 30 minutes ahead, optimises signal timing, and finds parking — reducing commute times across the UAE's busiest corridors.</p>
+  </div>
+</section>
+
+<section class="dashboard-section">
+  <div class="dashboard-title-row fade-up">
+    <h2>Live Road &amp; Parking <em>Intelligence</em></h2>
+    <div class="live-badge"><div class="live-dot"></div> Live data &mdash; updates every 30s</div>
+  </div>
+
+  <div class="roads-grid fade-up">
+    <div class="road-card">
+      <div class="road-name">Sheikh Zayed Road (E11)</div>
+      <div class="road-status">
+        <div class="status-bar"><div class="status-fill red" id="r1" style="width:88%"></div></div>
+        <span class="road-label red" id="rl1">Heavy</span>
+      </div>
+      <div class="road-delay">Current delay: <strong id="rd1">+24 min</strong></div>
+    </div>
+    <div class="road-card">
+      <div class="road-name">Al Khail Road (E44)</div>
+      <div class="road-status">
+        <div class="status-bar"><div class="status-fill amber" id="r2" style="width:55%"></div></div>
+        <span class="road-label amber" id="rl2">Moderate</span>
+      </div>
+      <div class="road-delay">Current delay: <strong id="rd2">+9 min</strong></div>
+    </div>
+    <div class="road-card">
+      <div class="road-name">Emirates Road (E611)</div>
+      <div class="road-status">
+        <div class="status-bar"><div class="status-fill green" id="r3" style="width:22%"></div></div>
+        <span class="road-label green" id="rl3">Clear</span>
+      </div>
+      <div class="road-delay">Current delay: <strong id="rd3">None</strong></div>
+    </div>
+    <div class="road-card">
+      <div class="road-name">Sharjah &ndash; Dubai Border</div>
+      <div class="road-status">
+        <div class="status-bar"><div class="status-fill red" id="r4" style="width:95%"></div></div>
+        <span class="road-label red" id="rl4">Standstill</span>
+      </div>
+      <div class="road-delay">Current delay: <strong id="rd4">+38 min</strong></div>
+    </div>
+    <div class="road-card">
+      <div class="road-name">Al Ittihad Road</div>
+      <div class="road-status">
+        <div class="status-bar"><div class="status-fill amber" id="r5" style="width:48%"></div></div>
+        <span class="road-label amber" id="rl5">Moderate</span>
+      </div>
+      <div class="road-delay">Current delay: <strong id="rd5">+7 min</strong></div>
+    </div>
+    <div class="road-card">
+      <div class="road-name">Abu Dhabi &ndash; Dubai (E11)</div>
+      <div class="road-status">
+        <div class="status-bar"><div class="status-fill green" id="r6" style="width:30%"></div></div>
+        <span class="road-label green" id="rl6">Flowing</span>
+      </div>
+      <div class="road-delay">Current delay: <strong id="rd6">+3 min</strong></div>
+    </div>
+  </div>
+
+  <div style="margin-top:2px;" class="fade-up">
+    <div style="font-size:0.68rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:28px 0 20px;">Parking Availability</div>
+    <div class="parking-grid">
+      <div class="park-card">
+        <div class="park-name">Dubai Mall &mdash; P1</div>
+        <div class="park-pct full" id="p1">96%</div>
+        <div class="park-spots" id="ps1">18 spaces remaining</div>
+      </div>
+      <div class="park-card">
+        <div class="park-name">Mall of Emirates</div>
+        <div class="park-pct busy" id="p2">71%</div>
+        <div class="park-spots" id="ps2">390 spaces available</div>
+      </div>
+      <div class="park-card">
+        <div class="park-name">City Walk Dubai</div>
+        <div class="park-pct avail" id="p3">38%</div>
+        <div class="park-spots" id="ps3">820 spaces available</div>
+      </div>
+      <div class="park-card">
+        <div class="park-name">JBR Beach Car Park</div>
+        <div class="park-pct avail" id="p4">25%</div>
+        <div class="park-spots" id="ps4">1,100 spaces available</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="how-section">
+  <div class="how-header fade-up">
+    <h2>How the AI<br><em>System Works</em></h2>
+    <p>Our system combines machine learning trained on five years of Dubai RTA and Sharjah traffic data, a live IoT sensor network, and real-time incident detection cameras — all feeding into a single predictive intelligence layer.</p>
+  </div>
+  <div class="process-grid fade-up">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h4>Data Collection</h4>
+      <p>Over 300 IoT sensors across major UAE roads measure vehicle speed, volume, and density every 10 seconds, continuously feeding our data pipeline.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h4>ML Prediction</h4>
+      <p>A trained machine learning model analyses current conditions and historical patterns to predict congestion levels 30 minutes ahead with high accuracy.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h4>Dynamic Rerouting</h4>
+      <p>The system automatically pushes route recommendations to connected vehicles and navigation apps, distributing traffic load before bottlenecks form.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h4>Signal Optimisation</h4>
+      <p>Traffic light timing is adjusted in real time based on predicted flow, reducing red-light waiting time by up to 22% on optimised corridors.</p>
+    </div>
+  </div>
+</section>
+
+<div class="impact-section">
+  <div class="impact-img">
+    <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=900&q=80" alt="City at night">
+  </div>
+  <div class="impact-text fade-up">
+    <h2>Measurable Impact on<br>UAE Commuters</h2>
+    <div class="metric-list">
+      <div class="metric-item">
+        <div class="metric-num">28%</div>
+        <div class="metric-info"><h4>Reduction in Peak Congestion</h4><p>Achieved on pilot corridors in Dubai through predictive signal optimisation and smart rerouting.</p></div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">19 min</div>
+        <div class="metric-info"><h4>Average Commute Time Saved</h4><p>Per driver per day on optimised routes — representing hours of productivity returned to UAE residents each week.</p></div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-num">340K</div>
+        <div class="metric-info"><h4>Tonnes of CO2 Reduced Annually</h4><p>Less idling in traffic translates directly into lower fuel consumption and emissions — supporting UAE Net Zero 2050.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer">
+  <div>
+    <div class="footer-nav" style="margin-bottom:16px;">
+      <a href="home.html">Home</a>
+      <a href="food-waste2.html">Food Waste</a>
+      <a href="tourism2.html">Tourism</a>
+      <a href="cyber2.html">Cybersecurity</a>
+    </div>
+    <p>Shaping a Smarter and Greener UAE &mdash; 2025</p>
+  </div>
+  <a href="cyber2.html" class="next-project">
+    <div>
+      <span class="np-label">Next Project</span>
+      <span class="np-title">Cybersecurity Awareness</span>
+    </div>
+    <div class="np-arrow">&rarr;</div>
+  </a>
+</footer>
+
+<script>
+// Animate parking numbers
+setInterval(()=>{
+  const cards=[{id:'p1',cl:'full',min:90,max:98},{id:'p2',cl:'busy',min:60,max:80},{id:'p3',cl:'avail',min:25,max:50},{id:'p4',cl:'avail',min:15,max:40}];
+  cards.forEach(c=>{
+    const el=document.getElementById(c.id);
+    const cur=parseInt(el.textContent);
+    const delta=Math.floor(Math.random()*5)-2;
+    const newVal=Math.max(c.min,Math.min(c.max,cur+delta));
+    el.textContent=newVal+'%';
+  });
+},5000);
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

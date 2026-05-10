@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UAE Tourism Portal — UAE Smart Initiative</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1117;--navy:#0b1f3a;--blue:#1d4e8f;--sky:#3d7cc9;--sand:#c8a96e;--sand-light:#e8d5a3;--cream:#f7f4ee;--off-white:#faf9f6;--gray:#8a9aaa;--white:#ffffff;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{font-family:'Outfit',sans-serif;background:var(--off-white);color:var(--ink);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(11,31,58,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,169,110,0.2);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white);text-decoration:none;}
+.nav-brand span{color:var(--sand);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.6px;text-transform:uppercase;padding:8px 14px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,0.1);}
+.nav-links a.active{color:var(--sand);}
+
+/* SPLIT HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;height:100vh;min-height:700px;padding-top:72px;}
+.hero-left{background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;padding:80px 70px;position:relative;overflow:hidden;}
+.hero-left::before{content:'';position:absolute;top:-200px;right:-200px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(200,169,110,0.08),transparent 70%);}
+.hero-eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sand);margin-bottom:20px;}
+.hero-left h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:300;color:var(--white);line-height:1.08;margin-bottom:24px;}
+.hero-left h1 em{font-style:italic;color:var(--sand-light);}
+.hero-left p{font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.85;max-width:400px;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-right img{width:100%;height:100%;object-fit:cover;display:block;}
+.hero-right-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(11,31,58,0.3),transparent);}
+
+/* STATS */
+.stats-row{background:var(--sand);display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-item{padding:36px 50px;border-right:1px solid rgba(11,31,58,0.15);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.6rem;font-weight:600;color:var(--navy);line-height:1;margin-bottom:6px;}
+.stat-label{font-size:0.72rem;color:rgba(11,31,58,0.6);line-height:1.5;}
+
+/* DESTINATIONS */
+.destinations-section{padding:100px 60px;background:var(--off-white);}
+.section-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px;}
+.section-header h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--ink);line-height:1.1;}
+.section-header h2 em{font-style:italic;color:var(--blue);}
+.section-eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sand);display:block;margin-bottom:12px;}
+.section-header p{font-size:0.85rem;color:var(--gray);max-width:260px;text-align:right;line-height:1.7;}
+
+/* MASONRY-STYLE GRID */
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto;gap:3px;}
+.dest-card{position:relative;overflow:hidden;cursor:pointer;text-decoration:none;display:block;background:var(--navy);}
+.dest-card.tall{grid-row:span 2;}
+.dest-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),opacity 0.4s;opacity:0.8;min-height:260px;}
+.dest-card.tall img{min-height:520px;}
+.dest-card:hover img{transform:scale(1.07);opacity:0.6;}
+.dest-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,31,58,0.92) 0%,rgba(11,31,58,0.2) 60%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:30px 26px;}
+.dest-emirate{font-size:0.62rem;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--sand);margin-bottom:8px;}
+.dest-name{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--white);line-height:1.15;margin-bottom:8px;}
+.dest-desc{font-size:0.75rem;color:rgba(255,255,255,0.55);line-height:1.6;max-height:0;overflow:hidden;transition:max-height 0.4s ease,opacity 0.3s;opacity:0;}
+.dest-card:hover .dest-desc{max-height:60px;opacity:1;}
+
+/* EDITORIAL FEATURE */
+.feature-section{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);}
+.feature-img{overflow:hidden;height:580px;}
+.feature-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s;}
+.feature-img:hover img{transform:scale(1.04);}
+.feature-text{padding:90px 80px;display:flex;flex-direction:column;justify-content:center;}
+.feature-text h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--ink);line-height:1.2;margin-bottom:24px;}
+.feature-text h2 em{font-style:italic;color:var(--blue);}
+.feature-text p{font-size:0.88rem;font-weight:300;color:#4a5568;line-height:1.9;margin-bottom:16px;}
+.fact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px;}
+.fact-box{padding:22px;background:var(--white);border-left:3px solid var(--sand);}
+.fact-box .f-num{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;color:var(--navy);line-height:1;margin-bottom:6px;}
+.fact-box .f-text{font-size:0.75rem;color:var(--gray);line-height:1.5;}
+
+/* EMIRATE TABS */
+.emirates-section{padding:100px 60px;background:var(--navy);}
+.emirates-header{margin-bottom:50px;}
+.emirates-header h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:10px;}
+.emirates-header h2 em{font-style:italic;color:var(--sand-light);}
+.tabs{display:flex;gap:0;border-bottom:1px solid rgba(255,255,255,0.12);margin-bottom:50px;overflow-x:auto;}
+.tab-btn{padding:14px 24px;font-family:'Outfit',sans-serif;font-size:0.75rem;font-weight:500;letter-spacing:0.8px;text-transform:uppercase;color:rgba(255,255,255,0.45);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all 0.2s;white-space:nowrap;margin-bottom:-1px;}
+.tab-btn:hover{color:rgba(255,255,255,0.8);}
+.tab-btn.active{color:var(--sand);border-bottom-color:var(--sand);}
+.tab-content{display:none;}
+.tab-content.active{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.tab-img{border-radius:1px;overflow:hidden;height:380px;}
+.tab-img img{width:100%;height:100%;object-fit:cover;}
+.tab-info h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:var(--white);margin-bottom:16px;}
+.tab-info p{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.9;margin-bottom:20px;}
+.highlights-list{display:flex;flex-direction:column;gap:0;}
+.hl-item{padding:14px 0;border-top:1px solid rgba(255,255,255,0.1);font-size:0.8rem;color:rgba(255,255,255,0.6);display:flex;align-items:center;gap:12px;}
+.hl-dot{width:5px;height:5px;border-radius:50%;background:var(--sand);flex-shrink:0;}
+
+/* FOOTER */
+.page-footer{background:var(--ink);padding:50px 60px;display:flex;align-items:center;justify-content:space-between;}
+.page-footer p{font-size:0.78rem;color:rgba(255,255,255,0.35);}
+.footer-nav{display:flex;gap:24px;margin-bottom:16px;}
+.footer-nav a{font-size:0.75rem;color:rgba(255,255,255,0.5);text-decoration:none;letter-spacing:0.5px;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--sand);}
+.next-project{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.next-project .np-label{font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:4px;}
+.next-project .np-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);}
+.next-project .np-arrow{font-size:1.5rem;color:var(--sand);transition:transform 0.2s;}
+.next-project:hover .np-arrow{transform:translateX(6px);}
+
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){nav{padding:0 24px;}.nav-links{display:none;}.hero{grid-template-columns:1fr;height:auto;}.hero-right{height:300px;}.hero-left{padding:60px 24px;}.stats-row{grid-template-columns:1fr 1fr;}.destinations-section,.emirates-section{padding:60px 24px;}.section-header{flex-direction:column;align-items:flex-start;gap:16px;}.section-header p{text-align:left;max-width:100%;}.dest-grid{grid-template-columns:1fr;}.dest-card.tall{grid-row:span 1;}.feature-section{grid-template-columns:1fr;}.feature-img{height:280px;}.feature-text{padding:60px 24px;}.tab-content.active{grid-template-columns:1fr;}.tab-img{height:240px;}.page-footer{flex-direction:column;gap:30px;padding:40px 24px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="home.html" class="nav-brand">UAE <span>Smart</span> Initiative</a>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="food-waste2.html">Food Waste</a>
+    <a href="tourism2.html" class="active">Tourism</a>
+    <a href="traffic2.html">Traffic AI</a>
+    <a href="cyber2.html">Cybersecurity</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Project 02 &mdash; Tourism & Local Business</div>
+    <h1>Discover the<br><em>Heart of the</em><br>Emirates</h1>
+    <p>A digital platform promoting the UAE's seven Emirates to international visitors and helping local businesses reach a global audience.</p>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1000&q=85" alt="Dubai skyline">
+    <div class="hero-right-overlay"></div>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat-item"><div class="stat-num">7</div><div class="stat-label">Emirates featured<br>on the platform</div></div>
+  <div class="stat-item"><div class="stat-num">22M</div><div class="stat-label">International visitors<br>to UAE in 2024</div></div>
+  <div class="stat-item"><div class="stat-num">14.3%</div><div class="stat-label">Tourism contribution<br>to UAE GDP</div></div>
+  <div class="stat-item"><div class="stat-num">2031</div><div class="stat-label">UAE Tourism Vision<br>target year</div></div>
+</div>
+
+<section class="destinations-section">
+  <div class="section-header fade-up">
+    <div>
+      <span class="section-eyebrow">Iconic Destinations</span>
+      <h2>The UAE's Most<br><em>Breathtaking Places</em></h2>
+    </div>
+    <p>From the towering spires of Dubai to the historic forts of Ras Al Khaimah — explore the UAE's finest landmarks.</p>
+  </div>
+
+  <div class="dest-grid fade-up">
+    <a href="#" class="dest-card tall">
+      <img src="https://images.unsplash.com/photo-1575373757-a3fbf4b85aae?w=700&q=80" alt="Sheikh Zayed Mosque">
+      <div class="dest-overlay">
+        <div class="dest-emirate">Abu Dhabi</div>
+        <div class="dest-name">Sheikh Zayed Grand Mosque</div>
+        <div class="dest-desc">One of the largest mosques in the world, featuring 82 domes and over 1,000 columns of marble.</div>
+      </div>
+    </a>
+    <a href="#" class="dest-card">
+      <img src="https://images.unsplash.com/photo-1518684079-3c830dcef090?w=700&q=80" alt="Dubai Creek">
+      <div class="dest-overlay">
+        <div class="dest-emirate">Old Dubai</div>
+        <div class="dest-name">Al Fahidi &amp; Dubai Creek</div>
+        <div class="dest-desc">The historic heart of Dubai — traditional wind-tower architecture and wooden abra boats.</div>
+      </div>
+    </a>
+    <a href="#" class="dest-card">
+      <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=700&q=80" alt="Fujairah">
+      <div class="dest-overlay">
+        <div class="dest-emirate">Fujairah</div>
+        <div class="dest-name">East Coast Beaches</div>
+        <div class="dest-desc">Pristine Indian Ocean waters, coral reefs for diving, and ancient Portuguese-era forts.</div>
+      </div>
+    </a>
+    <a href="#" class="dest-card">
+      <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=700&q=80" alt="Desert">
+      <div class="dest-overlay">
+        <div class="dest-emirate">The Desert</div>
+        <div class="dest-name">Arabian Desert Safari</div>
+        <div class="dest-desc">Dune bashing, camel treks, traditional Bedouin camps, and extraordinary stargazing.</div>
+      </div>
+    </a>
+    <a href="#" class="dest-card">
+      <img src="https://images.unsplash.com/photo-1617178098682-fdefa1f96090?w=700&q=80" alt="Louvre Abu Dhabi">
+      <div class="dest-overlay">
+        <div class="dest-emirate">Abu Dhabi</div>
+        <div class="dest-name">Louvre Abu Dhabi</div>
+        <div class="dest-desc">World-class art and culture housed beneath a spectacular perforated dome of interlocking stars.</div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<div class="feature-section">
+  <div class="feature-img">
+    <img src="https://images.unsplash.com/photo-1546412414-8035e1776c9a?w=900&q=85" alt="UAE culture">
+  </div>
+  <div class="feature-text fade-up">
+    <div class="section-eyebrow">Why Visit the UAE</div>
+    <h2>A Nation of Wonder,<br><em>Culture and Innovation</em></h2>
+    <p>The UAE blends 5,000 years of Bedouin heritage with some of the world's most ambitious architecture and innovation. No other destination offers this combination of ancient and ultramodern within a single day's journey.</p>
+    <p>200 nationalities call the UAE home, making it one of the world's most diverse culinary, cultural, and social destinations.</p>
+    <div class="fact-grid">
+      <div class="fact-box"><div class="f-num">300+</div><div class="f-text">Days of sunshine per year — perfect weather October to April</div></div>
+      <div class="fact-box"><div class="f-num">#1</div><div class="f-text">Busiest international airport in the world — Dubai International</div></div>
+      <div class="fact-box"><div class="f-num">Top 5</div><div class="f-text">Among the world's safest countries for international visitors</div></div>
+      <div class="fact-box"><div class="f-num">200+</div><div class="f-text">Nationalities represented in UAE's extraordinary food scene</div></div>
+    </div>
+  </div>
+</div>
+
+<section class="emirates-section">
+  <div class="emirates-header fade-up">
+    <div class="section-eyebrow">Explore by Emirate</div>
+    <h2>All <em>Seven Emirates</em></h2>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(0)">Dubai</button>
+    <button class="tab-btn" onclick="switchTab(1)">Abu Dhabi</button>
+    <button class="tab-btn" onclick="switchTab(2)">Sharjah</button>
+    <button class="tab-btn" onclick="switchTab(3)">Ras Al Khaimah</button>
+    <button class="tab-btn" onclick="switchTab(4)">Fujairah</button>
+    <button class="tab-btn" onclick="switchTab(5)">Ajman</button>
+    <button class="tab-btn" onclick="switchTab(6)">Umm Al Quwain</button>
+  </div>
+
+  <div class="tab-content active" id="tab-0">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=700&q=80" alt="Dubai"></div>
+    <div class="tab-info">
+      <h3>Dubai</h3>
+      <p>The world's most visited city is a testament to what human ambition can achieve. Home to the world's tallest building, the world's largest mall, and a coastline that has been literally reshaped by human ingenuity.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>Burj Khalifa &mdash; World's tallest building at 828 metres</div>
+        <div class="hl-item"><div class="hl-dot"></div>Palm Jumeirah &mdash; Iconic artificial island development</div>
+        <div class="hl-item"><div class="hl-dot"></div>Dubai Mall &mdash; World's largest shopping and leisure complex</div>
+        <div class="hl-item"><div class="hl-dot"></div>Al Fahidi Historic District &mdash; Preserved Emirati heritage</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="tab-1">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1575373757-a3fbf4b85aae?w=700&q=80" alt="Abu Dhabi"></div>
+    <div class="tab-info">
+      <h3>Abu Dhabi</h3>
+      <p>The UAE's capital combines grand governmental architecture with outstanding cultural institutions. Home to the Formula 1 Grand Prix, the Louvre, and one of the world's most beautiful mosques.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>Sheikh Zayed Grand Mosque &mdash; Masterpiece of Islamic architecture</div>
+        <div class="hl-item"><div class="hl-dot"></div>Louvre Abu Dhabi &mdash; Universal museum with global art collection</div>
+        <div class="hl-item"><div class="hl-dot"></div>Masdar City &mdash; World's first planned sustainable city</div>
+        <div class="hl-item"><div class="hl-dot"></div>Yas Island &mdash; Formula 1, theme parks, and entertainment</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="tab-2">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1548198471-6d7c4960e370?w=700&q=80" alt="Sharjah"></div>
+    <div class="tab-info">
+      <h3>Sharjah</h3>
+      <p>Named UNESCO Capital of Arab Culture, Sharjah is the UAE's cultural heart. With over 20 museums and a beautifully restored heritage area, it is essential for anyone wanting to understand Emirati identity.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>Sharjah Art Foundation &mdash; Leading contemporary art institution</div>
+        <div class="hl-item"><div class="hl-dot"></div>Al Noor Island &mdash; Butterfly house and art installations</div>
+        <div class="hl-item"><div class="hl-dot"></div>Heart of Sharjah &mdash; Restored historic district</div>
+        <div class="hl-item"><div class="hl-dot"></div>Sharjah Museum of Islamic Civilization</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="tab-3">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1549880338-65ddcdfd017b?w=700&q=80" alt="Ras Al Khaimah"></div>
+    <div class="tab-info">
+      <h3>Ras Al Khaimah</h3>
+      <p>The adventure capital of the UAE, where the Hajar Mountains meet the Arabian Gulf. Home to the world's longest zipline and some of the UAE's most dramatic natural landscapes.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>Jebel Jais &mdash; UAE's highest peak and world's longest zipline</div>
+        <div class="hl-item"><div class="hl-dot"></div>Al Hamra Fort &mdash; Historic 500-year-old coastal fortress</div>
+        <div class="hl-item"><div class="hl-dot"></div>Dhayah Fort &mdash; Last surviving hilltop fort in the UAE</div>
+        <div class="hl-item"><div class="hl-dot"></div>Wadi hiking and desert camping experiences</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="tab-4">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?w=700&q=80" alt="Fujairah"></div>
+    <div class="tab-info">
+      <h3>Fujairah</h3>
+      <p>The only UAE emirate on the Indian Ocean coast. Known for its pristine beaches, outstanding diving spots, ancient forts, and a pace of life that is refreshingly unhurried.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>Sandy Beach &mdash; Best diving and snorkelling in the UAE</div>
+        <div class="hl-item"><div class="hl-dot"></div>Fujairah Fort &mdash; 16th century Portuguese-era fortress</div>
+        <div class="hl-item"><div class="hl-dot"></div>Al Bidyah Mosque &mdash; UAE's oldest mosque, built in 1446</div>
+        <div class="hl-item"><div class="hl-dot"></div>Wadi Wurayah &mdash; UAE's only mountain waterfall</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="tab-5">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1570169337130-3e7e8b21a8cd?w=700&q=80" alt="Ajman"></div>
+    <div class="tab-info">
+      <h3>Ajman</h3>
+      <p>The smallest emirate offers an authentic, unhurried alternative to larger neighbours. Its waterfront corniche, traditional dhow-building yards, and local markets offer a genuine taste of Emirati life.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>Ajman Museum &mdash; Housed in an 18th century fort</div>
+        <div class="hl-item"><div class="hl-dot"></div>Dhow Building Yard &mdash; One of the last traditional boat yards</div>
+        <div class="hl-item"><div class="hl-dot"></div>Ajman Corniche &mdash; 4km stretch of pristine beach</div>
+        <div class="hl-item"><div class="hl-dot"></div>Ajman Fish Market &mdash; Authentic local daily market</div>
+      </div>
+    </div>
+  </div>
+  <div class="tab-content" id="tab-6">
+    <div class="tab-img"><img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=700&q=80" alt="Umm Al Quwain"></div>
+    <div class="tab-info">
+      <h3>Umm Al Quwain</h3>
+      <p>A quiet, nature-rich emirate home to vast mangrove forests, ancient archaeological sites, and the UAE's most laid-back waterfront atmosphere. Perfect for wildlife lovers and history enthusiasts.</p>
+      <div class="highlights-list">
+        <div class="hl-item"><div class="hl-dot"></div>UAQ Mangrove Reserve &mdash; Kayaking through pristine mangroves</div>
+        <div class="hl-item"><div class="hl-dot"></div>Tell Abraq &mdash; Ancient archaeological site, 5,000 years old</div>
+        <div class="hl-item"><div class="hl-dot"></div>UAQ Fort and Museum &mdash; Original Portuguese-era structure</div>
+        <div class="hl-item"><div class="hl-dot"></div>Dreamland Aqua Park &mdash; Popular family water park</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="page-footer">
+  <div>
+    <div class="footer-nav" style="margin-bottom:16px;">
+      <a href="home.html">Home</a>
+      <a href="food-waste2.html">Food Waste</a>
+      <a href="traffic2.html">Traffic AI</a>
+      <a href="cyber2.html">Cybersecurity</a>
+    </div>
+    <p>Shaping a Smarter and Greener UAE &mdash; 2025</p>
+  </div>
+  <a href="traffic2.html" class="next-project">
+    <div>
+      <span class="np-label">Next Project</span>
+      <span class="np-title">AI Traffic Management</span>
+    </div>
+    <div class="np-arrow">&rarr;</div>
+  </a>
+</footer>
+
+<script>
+function switchTab(i){
+  document.querySelectorAll('.tab-btn').forEach((b,j)=>b.classList.toggle('active',i===j));
+  document.querySelectorAll('.tab-content').forEach((c,j)=>c.classList.toggle('active',i===j));
+}
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Waste Reduction — UAE Smart Initiative</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1117;--navy:#0b1f3a;--blue:#1d4e8f;--sky:#3d7cc9;--sand:#c8a96e;--sand-light:#e8d5a3;--cream:#f7f4ee;--off-white:#faf9f6;--gray:#8a9aaa;--white:#ffffff;--green:#2d6a4f;--green-light:#e8f5ef;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--off-white);color:var(--ink);}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(11,31,58,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,169,110,0.2);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white);letter-spacing:0.5px;text-decoration:none;}
+.nav-brand span{color:var(--sand);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.6px;text-transform:uppercase;padding:8px 14px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,0.1);}
+.nav-links a.active{color:var(--sand);}
+
+/* HERO */
+.hero{height:80vh;min-height:580px;position:relative;display:flex;align-items:flex-end;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1800&q=85') center/cover;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(11,31,58,0.97) 0%,rgba(11,31,58,0.4) 60%,rgba(11,31,58,0.1) 100%);}
+.hero-content{position:relative;z-index:1;padding:0 60px 80px;max-width:800px;}
+.breadcrumb{font-size:0.7rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:20px;}
+.breadcrumb a{color:var(--sand);text-decoration:none;}
+.hero-tag{display:inline-block;background:var(--green);color:var(--white);font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;margin-bottom:20px;}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:22px;}
+.hero h1 em{font-style:italic;color:var(--sand-light);}
+.hero p{font-size:0.95rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.8;max-width:520px;}
+
+/* STATS ROW */
+.stats-row{background:var(--navy);display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-item{padding:40px 50px;border-right:1px solid rgba(255,255,255,0.08);}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--sand);line-height:1;margin-bottom:8px;}
+.stat-label{font-size:0.75rem;font-weight:400;color:rgba(255,255,255,0.45);line-height:1.5;}
+
+/* PROBLEM SECTION */
+.problem-section{display:grid;grid-template-columns:1fr 1fr;}
+.problem-img{overflow:hidden;height:560px;}
+.problem-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.8s;}
+.problem-img:hover img{transform:scale(1.04);}
+.problem-text{background:var(--cream);padding:90px 80px;display:flex;flex-direction:column;justify-content:center;}
+.section-eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sand);margin-bottom:18px;}
+.problem-text h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--ink);line-height:1.2;margin-bottom:24px;}
+.problem-text h2 em{font-style:italic;color:var(--green);}
+.problem-text p{font-size:0.88rem;font-weight:300;color:#4a5568;line-height:1.9;margin-bottom:16px;}
+.highlight-box{background:var(--green);color:var(--white);padding:24px 28px;margin-top:28px;}
+.highlight-box .hb-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;line-height:1;margin-bottom:6px;}
+.highlight-box .hb-text{font-size:0.78rem;font-weight:400;opacity:0.85;line-height:1.5;}
+
+/* SOLUTION SECTION */
+.solution-section{padding:100px 60px;background:var(--off-white);}
+.sol-header{max-width:700px;margin-bottom:70px;}
+.sol-header h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--ink);line-height:1.2;margin-bottom:16px;}
+.sol-header h2 em{font-style:italic;color:var(--blue);}
+.sol-header p{font-size:0.9rem;font-weight:300;color:var(--gray);line-height:1.8;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.feature-card{background:var(--white);padding:44px 36px;border-bottom:3px solid transparent;transition:all 0.3s;}
+.feature-card:hover{border-bottom-color:var(--green);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.08);}
+.feature-img{width:100%;height:180px;object-fit:cover;display:block;margin-bottom:28px;filter:saturate(0.8);}
+.feature-card h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--ink);margin-bottom:12px;}
+.feature-card p{font-size:0.82rem;font-weight:300;color:var(--gray);line-height:1.8;}
+
+/* FRIDGE TRACKER */
+.tracker-section{background:var(--navy);padding:100px 60px;}
+.tracker-header{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:60px;}
+.tracker-header h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--white);line-height:1.2;}
+.tracker-header h2 em{font-style:italic;color:var(--sand-light);}
+.tracker-header p{font-size:0.88rem;color:rgba(255,255,255,0.5);line-height:1.8;}
+.fridge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.food-card{padding:20px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.04);transition:all 0.2s;}
+.food-card:hover{background:rgba(255,255,255,0.08);}
+.food-card .f-img{width:100%;height:100px;object-fit:cover;margin-bottom:16px;opacity:0.85;}
+.food-name{font-size:0.88rem;font-weight:500;color:var(--white);margin-bottom:6px;}
+.food-exp{font-size:0.72rem;font-weight:400;letter-spacing:0.3px;}
+.exp-good{color:#4ade80;}
+.exp-warn{color:#fbbf24;}
+.exp-urgent{color:#f87171;}
+.exp-bar{height:3px;background:rgba(255,255,255,0.1);margin-top:10px;}
+.exp-fill{height:100%;transition:width 0.5s;}
+
+/* IMPACT */
+.impact-section{display:grid;grid-template-columns:1fr 1fr;}
+.impact-img{overflow:hidden;height:500px;}
+.impact-img img{width:100%;height:100%;object-fit:cover;}
+.impact-text{background:var(--green);padding:90px 70px;display:flex;flex-direction:column;justify-content:center;}
+.impact-text h2{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:24px;}
+.impact-list{display:flex;flex-direction:column;gap:0;}
+.impact-item{padding:20px 0;border-top:1px solid rgba(255,255,255,0.2);display:flex;gap:20px;align-items:flex-start;}
+.impact-item .i-num{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--sand-light);flex-shrink:0;line-height:1;}
+.impact-item .i-text h4{font-size:0.82rem;font-weight:600;color:var(--white);margin-bottom:4px;}
+.impact-item .i-text p{font-size:0.78rem;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.6;}
+
+/* NAV FOOTER */
+.page-footer{background:var(--ink);padding:50px 60px;display:flex;align-items:center;justify-content:space-between;}
+.page-footer p{font-size:0.78rem;color:rgba(255,255,255,0.35);}
+.footer-nav{display:flex;gap:24px;}
+.footer-nav a{font-size:0.75rem;color:rgba(255,255,255,0.5);text-decoration:none;letter-spacing:0.5px;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--sand);}
+.next-project{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.next-project .np-label{font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:4px;}
+.next-project .np-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);}
+.next-project .np-arrow{font-size:1.5rem;color:var(--sand);transition:transform 0.2s;}
+.next-project:hover .np-arrow{transform:translateX(6px);}
+
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){nav{padding:0 24px;}.nav-links{display:none;}.hero-content{padding:0 24px 60px;}.stats-row{grid-template-columns:1fr 1fr;}.problem-section{grid-template-columns:1fr;}.problem-img{height:280px;}.problem-text{padding:50px 24px;}.solution-section{padding:60px 24px;}.features-grid{grid-template-columns:1fr;}.tracker-section{padding:60px 24px;}.tracker-header{grid-template-columns:1fr;gap:20px;}.fridge-grid{grid-template-columns:1fr 1fr;}.impact-section{grid-template-columns:1fr;}.impact-img{height:280px;}.impact-text{padding:60px 24px;}.page-footer{flex-direction:column;gap:30px;padding:40px 24px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="home.html" class="nav-brand">UAE <span>Smart</span> Initiative</a>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="food-waste2.html" class="active">Food Waste</a>
+    <a href="tourism2.html">Tourism</a>
+    <a href="traffic2.html">Traffic AI</a>
+    <a href="cyber2.html">Cybersecurity</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="breadcrumb"><a href="home.html">Home</a> &nbsp;/&nbsp; Project 01</div>
+    <div class="hero-tag">Project 01 &mdash; Sustainability</div>
+    <h1>Smart Food Waste<br><em>Reduction</em> App</h1>
+    <p>Helping UAE households track, manage, and eliminate food waste through intelligent expiry tracking, AI meal planning, and community sharing networks.</p>
+  </div>
+</section>
+
+<div class="stats-row">
+  <div class="stat-item"><div class="stat-num">3.3M</div><div class="stat-label">Tonnes of food wasted<br>in UAE annually</div></div>
+  <div class="stat-item"><div class="stat-num">AED 800</div><div class="stat-label">Average household waste<br>cost per month</div></div>
+  <div class="stat-item"><div class="stat-num">40%</div><div class="stat-label">Waste reduction target<br>with our app</div></div>
+  <div class="stat-item"><div class="stat-num">2050</div><div class="stat-label">UAE Net Zero goal<br>we support</div></div>
+</div>
+
+<div class="problem-section">
+  <div class="problem-img">
+    <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=900&q=80" alt="Food waste problem">
+  </div>
+  <div class="problem-text">
+    <div class="section-eyebrow">The Problem</div>
+    <h2>A Nation Wasting Its<br><em>Most Valuable Resource</em></h2>
+    <p>The UAE generates more than 3.3 million tonnes of food waste annually, making it one of the highest per-capita food-wasting nations in the world. Most of this waste comes directly from households — from buying too much, forgetting expiry dates, and poor meal planning.</p>
+    <p>This waste costs UAE families hundreds of dirhams every month and contributes significantly to the country's carbon footprint, directly opposing the UAE's Net Zero 2050 commitment.</p>
+    <div class="highlight-box">
+      <div class="hb-num">30%</div>
+      <div class="hb-text">of all food purchased in UAE households<br>is thrown away before being consumed</div>
+    </div>
+  </div>
+</div>
+
+<section class="solution-section">
+  <div class="sol-header fade-up">
+    <div class="section-eyebrow">Our Solution</div>
+    <h2>Three Tools That<br><em>Change Behaviour</em></h2>
+    <p>Our app addresses food waste at every stage — from shopping to cooking to sharing — using technology that fits naturally into daily UAE life.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <img class="feature-img" src="https://images.unsplash.com/photo-1588964895597-cfccd6e2dbf9?w=600&q=80" alt="Fridge tracker">
+      <h3>Intelligent Fridge Tracker</h3>
+      <p>Scan barcodes or photograph items to log your fridge contents. The app automatically tracks expiry dates and sends alerts before food spoils, giving you time to use it first.</p>
+    </div>
+    <div class="feature-card fade-up" style="transition-delay:0.1s">
+      <img class="feature-img" src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?w=600&q=80" alt="Meal planning">
+      <h3>AI Meal Planning Engine</h3>
+      <p>Enter what is in your fridge and our AI generates recipes using ingredients closest to expiry. It also creates your weekly shopping list to prevent over-buying in the first place.</p>
+    </div>
+    <div class="feature-card fade-up" style="transition-delay:0.2s">
+      <img class="feature-img" src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=600&q=80" alt="Community sharing">
+      <h3>Community Food Sharing</h3>
+      <p>Share surplus food with neighbours through an in-app map. Connect with UAE food banks, Emirates Red Crescent donation drives, and community fridges near you.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tracker-section">
+  <div class="tracker-header fade-up">
+    <h2>Live Fridge<br><em>Dashboard</em></h2>
+    <p>A clear, colour-coded view of everything in your fridge — organised by how urgently each item needs to be used.</p>
+  </div>
+  <div class="fridge-grid fade-up">
+    <div class="food-card">
+      <img class="f-img" src="https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400&q=75" alt="Milk">
+      <div class="food-name">Fresh Milk</div>
+      <div class="food-exp exp-good">Expires in 5 days</div>
+      <div class="exp-bar"><div class="exp-fill" style="width:80%;background:#4ade80;"></div></div>
+    </div>
+    <div class="food-card">
+      <img class="f-img" src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=400&q=75" alt="Tomatoes">
+      <div class="food-name">Tomatoes</div>
+      <div class="food-exp exp-warn">Use within 2 days</div>
+      <div class="exp-bar"><div class="exp-fill" style="width:35%;background:#fbbf24;"></div></div>
+    </div>
+    <div class="food-card">
+      <img class="f-img" src="https://images.unsplash.com/photo-1556801712-76c8eb07bbc9?w=400&q=75" alt="Lettuce">
+      <div class="food-name">Lettuce</div>
+      <div class="food-exp exp-urgent">Use today</div>
+      <div class="exp-bar"><div class="exp-fill" style="width:10%;background:#f87171;"></div></div>
+    </div>
+    <div class="food-card">
+      <img class="f-img" src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=400&q=75" alt="Eggs">
+      <div class="food-name">Eggs x 6</div>
+      <div class="food-exp exp-warn">Use within 3 days</div>
+      <div class="exp-bar"><div class="exp-fill" style="width:45%;background:#fbbf24;"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="impact-section">
+  <div class="impact-img">
+    <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=900&q=80" alt="Environmental impact">
+  </div>
+  <div class="impact-text">
+    <h2>The Impact We<br>Are Creating</h2>
+    <div class="impact-list">
+      <div class="impact-item"><div class="i-num">01</div><div class="i-text"><h4>Financial Savings</h4><p>UAE households save an estimated AED 400&ndash;800 per month by reducing food waste through better tracking and planning.</p></div></div>
+      <div class="impact-item"><div class="i-num">02</div><div class="i-text"><h4>Carbon Reduction</h4><p>Reducing UAE food waste by 40% would prevent approximately 1.3 million tonnes of CO2 annually, supporting Net Zero 2050.</p></div></div>
+      <div class="impact-item"><div class="i-num">03</div><div class="i-text"><h4>Community Benefit</h4><p>Surplus food sharing connects wealthier households with those in need, strengthening UAE community bonds.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="page-footer">
+  <div>
+    <div class="footer-nav" style="margin-bottom:16px;">
+      <a href="home.html">Home</a>
+      <a href="tourism2.html">Tourism</a>
+      <a href="traffic2.html">Traffic AI</a>
+      <a href="cyber2.html">Cybersecurity</a>
+    </div>
+    <p>Shaping a Smarter and Greener UAE &mdash; 2025</p>
+  </div>
+  <a href="tourism2.html" class="next-project">
+    <div>
+      <span class="np-label">Next Project</span>
+      <span class="np-title">UAE Tourism Portal</span>
+    </div>
+    <div class="np-arrow">&rarr;</div>
+  </a>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.12});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

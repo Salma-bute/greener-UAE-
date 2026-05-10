@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Awareness — UAE Smart Initiative</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1117;--navy:#0b1f3a;--blue:#1d4e8f;--sky:#3d7cc9;--sand:#c8a96e;--sand-light:#e8d5a3;--cream:#f7f4ee;--off-white:#faf9f6;--gray:#8a9aaa;--white:#ffffff;--purple:#4a2c6e;--purple-light:#f0ebf8;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}body{font-family:'Outfit',sans-serif;background:var(--off-white);color:var(--ink);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(11,31,58,0.96);backdrop-filter:blur(16px);border-bottom:1px solid rgba(200,169,110,0.2);}
+.nav-brand{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600;color:var(--white);text-decoration:none;}
+.nav-brand span{color:var(--sand);}
+.nav-links{display:flex;gap:4px;}
+.nav-links a{color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.78rem;font-weight:500;letter-spacing:0.6px;text-transform:uppercase;padding:8px 14px;border-radius:6px;transition:all 0.2s;}
+.nav-links a:hover,.nav-links a.active{color:var(--white);background:rgba(255,255,255,0.1);}
+.nav-links a.active{color:var(--sand);}
+
+/* HERO */
+.hero{height:80vh;min-height:580px;position:relative;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;padding-top:72px;}
+.hero-left{background:var(--purple);display:flex;flex-direction:column;justify-content:flex-end;padding:70px 60px;position:relative;overflow:hidden;}
+.hero-left::after{content:'SECURE';position:absolute;right:-30px;top:50%;transform:translateY(-50%) rotate(90deg);font-family:'Cormorant Garamond',serif;font-size:8rem;font-weight:700;color:rgba(255,255,255,0.03);letter-spacing:10px;white-space:nowrap;pointer-events:none;}
+.hero-tag{display:inline-block;background:var(--sand);color:var(--navy);font-size:0.65rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;margin-bottom:24px;}
+.hero-left h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.5rem);font-weight:300;color:var(--white);line-height:1.08;margin-bottom:22px;}
+.hero-left h1 em{font-style:italic;color:var(--sand-light);}
+.hero-left p{font-size:0.9rem;font-weight:300;color:rgba(255,255,255,0.55);line-height:1.85;max-width:400px;}
+.hero-right{overflow:hidden;position:relative;}
+.hero-right img{width:100%;height:100%;object-fit:cover;}
+.hero-right::before{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(74,44,110,0.4),transparent);z-index:1;}
+
+/* THREAT CARDS */
+.threats-section{padding:100px 60px;background:var(--off-white);}
+.threats-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:64px;}
+.threats-header h2{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--ink);line-height:1.1;}
+.threats-header h2 em{font-style:italic;color:var(--purple);}
+.section-eyebrow{font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sand);display:block;margin-bottom:12px;}
+.threats-header p{font-size:0.85rem;color:var(--gray);max-width:260px;text-align:right;line-height:1.7;}
+
+.threats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.threat-card{background:var(--white);padding:40px 34px;border-bottom:3px solid transparent;transition:all 0.3s;position:relative;overflow:hidden;}
+.threat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(74,44,110,0.03),transparent);opacity:0;transition:opacity 0.3s;}
+.threat-card:hover{border-bottom-color:var(--purple);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,0.08);}
+.threat-card:hover::before{opacity:1;}
+.threat-img{width:100%;height:160px;object-fit:cover;display:block;margin-bottom:28px;filter:saturate(0.6);}
+.threat-level{display:inline-block;font-size:0.62rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:4px 12px;margin-bottom:16px;}
+.level-high{background:#fff1f2;color:#9b1c1c;}
+.level-med{background:#fffbeb;color:#92400e;}
+.level-low{background:#f0fdf4;color:#14532d;}
+.threat-card h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-bottom:12px;}
+.threat-card p{font-size:0.82rem;font-weight:300;color:var(--gray);line-height:1.8;}
+
+/* QUIZ */
+.quiz-section{background:var(--navy);padding:100px 60px;}
+.quiz-header{margin-bottom:60px;}
+.quiz-header h2{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--white);line-height:1.2;margin-bottom:14px;}
+.quiz-header h2 em{font-style:italic;color:var(--sand-light);}
+.quiz-header p{font-size:0.88rem;font-weight:300;color:rgba(255,255,255,0.5);max-width:560px;line-height:1.8;}
+
+.quiz-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);padding:44px;margin-bottom:20px;}
+.q-meta{font-size:0.68rem;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--sand);margin-bottom:18px;}
+.q-text{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:300;color:var(--white);line-height:1.4;margin-bottom:30px;}
+.q-options{display:flex;flex-direction:column;gap:10px;}
+.q-option{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);padding:16px 22px;font-family:'Outfit',sans-serif;font-size:0.85rem;color:rgba(255,255,255,0.75);text-align:left;cursor:pointer;transition:all 0.2s;letter-spacing:0.2px;}
+.q-option:hover:not(:disabled){background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.25);color:var(--white);}
+.q-option.correct{background:rgba(39,174,96,0.15);border-color:#27ae60;color:#4ade80;}
+.q-option.wrong{background:rgba(192,57,43,0.15);border-color:#c0392b;color:#f87171;}
+.q-option:disabled{cursor:default;}
+.q-feedback{margin-top:20px;padding:16px 22px;font-size:0.85rem;line-height:1.6;display:none;}
+.q-feedback.show{display:block;}
+.q-feedback.correct{background:rgba(39,174,96,0.1);border-left:3px solid #27ae60;color:#4ade80;}
+.q-feedback.wrong{background:rgba(192,57,43,0.1);border-left:3px solid #c0392b;color:#f87171;}
+
+/* SAFETY CHECKLIST */
+.checklist-section{padding:100px 60px;background:var(--cream);}
+.checklist-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;margin-top:60px;}
+.check-group{background:var(--white);padding:40px;}
+.check-group h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid rgba(0,0,0,0.08);}
+.check-list{display:flex;flex-direction:column;gap:0;}
+.check-item{display:flex;gap:16px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:0.84rem;color:#374151;line-height:1.6;}
+.check-item:last-child{border-bottom:none;}
+.check-box{width:18px;height:18px;border:2px solid var(--purple);border-radius:2px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all 0.2s;position:relative;}
+.check-box.checked{background:var(--purple);border-color:var(--purple);}
+.check-box.checked::after{content:'';position:absolute;width:5px;height:9px;border-right:2px solid white;border-bottom:2px solid white;transform:rotate(40deg) translateY(-1px);}
+
+/* UAE RESOURCES */
+.resources-section{background:var(--purple);padding:80px 60px;}
+.resources-header{margin-bottom:50px;}
+.resources-header h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--white);line-height:1.2;}
+.resources-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;}
+.resource-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:32px;transition:all 0.2s;}
+.resource-card:hover{background:rgba(255,255,255,0.12);}
+.resource-card h4{font-size:0.85rem;font-weight:600;color:var(--white);margin-bottom:10px;}
+.resource-card p{font-size:0.78rem;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:14px;}
+.resource-card a{font-size:0.72rem;font-weight:600;color:var(--sand);letter-spacing:0.5px;text-decoration:none;}
+
+/* FOOTER */
+.page-footer{background:var(--ink);padding:50px 60px;display:flex;align-items:center;justify-content:space-between;}
+.page-footer p{font-size:0.78rem;color:rgba(255,255,255,0.35);}
+.footer-nav{display:flex;gap:24px;margin-bottom:16px;}
+.footer-nav a{font-size:0.75rem;color:rgba(255,255,255,0.5);text-decoration:none;letter-spacing:0.5px;transition:color 0.2s;}
+.footer-nav a:hover{color:var(--sand);}
+.home-link{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.home-link .np-label{font-size:0.68rem;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase;display:block;margin-bottom:4px;}
+.home-link .np-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--white);}
+.home-link .np-arrow{font-size:1.5rem;color:var(--sand);transition:transform 0.2s;}
+.home-link:hover .np-arrow{transform:translateX(-6px);}
+
+.fade-up{opacity:0;transform:translateY(36px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+@media(max-width:900px){nav{padding:0 24px;}.nav-links{display:none;}.hero{grid-template-columns:1fr;height:auto;}.hero-right{height:280px;}.hero-left{padding:60px 24px;}.threats-section,.checklist-section,.resources-section{padding:60px 24px;}.threats-header{flex-direction:column;align-items:flex-start;gap:16px;}.threats-header p{text-align:left;max-width:100%;}.threats-grid{grid-template-columns:1fr;}.quiz-section{padding:60px 24px;}.checklist-grid{grid-template-columns:1fr;gap:20px;}.resources-grid{grid-template-columns:1fr;}.page-footer{flex-direction:column;gap:30px;padding:40px 24px;}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="home.html" class="nav-brand">UAE <span>Smart</span> Initiative</a>
+  <div class="nav-links">
+    <a href="home.html">Home</a>
+    <a href="food-waste2.html">Food Waste</a>
+    <a href="tourism2.html">Tourism</a>
+    <a href="traffic2.html">Traffic AI</a>
+    <a href="cyber2.html" class="active">Cybersecurity</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Project 04 &mdash; Digital Safety</div>
+    <h1>Cybersecurity<br>Awareness for<br><em>UAE Students</em></h1>
+    <p>An interactive campaign teaching UAE residents and students to identify digital threats, protect personal data, and navigate the internet safely.</p>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=1000&q=85" alt="Cybersecurity">
+  </div>
+</section>
+
+<section class="threats-section">
+  <div class="threats-header fade-up">
+    <div>
+      <span class="section-eyebrow">Know the Risks</span>
+      <h2>Six Threats UAE<br><em>Students Face</em></h2>
+    </div>
+    <p>Understanding these risks is the first step toward protecting yourself online in the UAE.</p>
+  </div>
+
+  <div class="threats-grid fade-up">
+    <div class="threat-card">
+      <img class="threat-img" src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=600&q=75" alt="Phishing">
+      <div class="threat-level level-high">High Risk</div>
+      <h3>Phishing Attacks</h3>
+      <p>Fake emails or messages impersonating banks, government services, or universities to steal your login credentials and personal information.</p>
+    </div>
+    <div class="threat-card">
+      <img class="threat-img" src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=600&q=75" alt="Ransomware">
+      <div class="threat-level level-high">High Risk</div>
+      <h3>Ransomware</h3>
+      <p>Malicious software that locks your device and demands payment. Spread through email attachments, suspicious downloads, and unprotected networks.</p>
+    </div>
+    <div class="threat-card">
+      <img class="threat-img" src="https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?w=600&q=75" alt="Identity Theft">
+      <div class="threat-level level-high">High Risk</div>
+      <h3>Identity Theft</h3>
+      <p>Criminals collect personal data from social media, data breaches, and phishing to impersonate victims and access financial accounts.</p>
+    </div>
+    <div class="threat-card">
+      <img class="threat-img" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600&q=75" alt="Public WiFi">
+      <div class="threat-level level-med">Medium Risk</div>
+      <h3>Unsecured Public Wi-Fi</h3>
+      <p>Connecting to unprotected networks in malls, cafes, and airports allows attackers to intercept your traffic and capture passwords silently.</p>
+    </div>
+    <div class="threat-card">
+      <img class="threat-img" src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=75" alt="Social Engineering">
+      <div class="threat-level level-med">Medium Risk</div>
+      <h3>Social Engineering</h3>
+      <p>Psychological manipulation tactics used to gain your trust and trick you into revealing sensitive information or granting system access.</p>
+    </div>
+    <div class="threat-card">
+      <img class="threat-img" src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&q=75" alt="Oversharing">
+      <div class="threat-level level-low">Lower Risk</div>
+      <h3>Oversharing Online</h3>
+      <p>Sharing locations, daily routines, and personal details on social media provides criminals with information to target you specifically.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quiz-section">
+  <div class="quiz-header fade-up">
+    <div class="section-eyebrow" style="color:var(--sand);">Test Your Knowledge</div>
+    <h2>Can You <em>Spot the Threat?</em></h2>
+    <p>Answer these real-world scenarios. Each one is based on actual cyber incidents reported by UAE residents.</p>
+  </div>
+
+  <div class="quiz-card fade-up">
+    <div class="q-meta">Question 01 &mdash; Phishing</div>
+    <div class="q-text">"You receive an email from support@emiratesnbd-verify.com asking you to click a link and confirm your PIN number within 24 hours or your account will be suspended." What do you do?</div>
+    <div class="q-options" id="q1-opts">
+      <button class="q-option" onclick="answer('q1',this,false,'q1-fb')">Click the link quickly to secure my account before the deadline.</button>
+      <button class="q-option" onclick="answer('q1',this,true,'q1-fb')">Ignore the email, check the sender domain carefully, and call Emirates NBD on their official number.</button>
+      <button class="q-option" onclick="answer('q1',this,false,'q1-fb')">Forward the email to a friend to check if it is genuine before clicking.</button>
+    </div>
+    <div class="q-feedback" id="q1-fb"></div>
+  </div>
+
+  <div class="quiz-card fade-up">
+    <div class="q-meta">Question 02 &mdash; Public Wi-Fi</div>
+    <div class="q-text">You are at Dubai Mall and urgently need to access your university student portal. A free Wi-Fi network called "DubaiMall_Guest_Free" is available. What is the safest action?</div>
+    <div class="q-options" id="q2-opts">
+      <button class="q-option" onclick="answer('q2',this,false,'q2-fb')">Connect and log in quickly — a large mall's network should be secure.</button>
+      <button class="q-option" onclick="answer('q2',this,false,'q2-fb')">Ask mall security for the official network name before connecting.</button>
+      <button class="q-option" onclick="answer('q2',this,true,'q2-fb')">Use your mobile data connection with a VPN, avoiding public Wi-Fi entirely.</button>
+    </div>
+    <div class="q-feedback" id="q2-fb"></div>
+  </div>
+
+  <div class="quiz-card fade-up">
+    <div class="q-meta">Question 03 &mdash; Password Security</div>
+    <div class="q-text">Your university account uses the same password as your email and social media accounts. Why is this a serious security risk?</div>
+    <div class="q-options" id="q3-opts">
+      <button class="q-option" onclick="answer('q3',this,false,'q3-fb')">It is not a risk — using one password is actually more secure because it is harder to forget.</button>
+      <button class="q-option" onclick="answer('q3',this,true,'q3-fb')">If any one of those services is breached, attackers can use that password to access all your other accounts immediately.</button>
+      <button class="q-option" onclick="answer('q3',this,false,'q3-fb')">The risk only applies if your password is shorter than 8 characters.</button>
+    </div>
+    <div class="q-feedback" id="q3-fb"></div>
+  </div>
+</section>
+
+<section class="checklist-section">
+  <div style="max-width:700px;" class="fade-up">
+    <div class="section-eyebrow">Safety Checklist</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--ink);line-height:1.15;margin-bottom:16px;">Your Personal <em style="font-style:italic;color:var(--purple);">Security Audit</em></h2>
+    <p style="font-size:0.88rem;color:var(--gray);line-height:1.8;">Tick each item as you complete it. Work through both columns to ensure your digital life is properly secured.</p>
+  </div>
+
+  <div class="checklist-grid fade-up">
+    <div class="check-group">
+      <h3>Account &amp; Password Security</h3>
+      <div class="check-list">
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Use a unique password for every online account — never reuse passwords</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Enable Two-Factor Authentication (2FA) on email, banking, and social media</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Use a trusted password manager such as Bitwarden or 1Password</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Never share your passwords with anyone, including close friends</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Change passwords immediately if you suspect any account has been compromised</span></div>
+      </div>
+    </div>
+    <div class="check-group">
+      <h3>Device &amp; Network Safety</h3>
+      <div class="check-list">
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Keep your phone, laptop, and apps updated to the latest software versions</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Only download apps from official stores — App Store or Google Play</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Use a reputable VPN when connecting to any public Wi-Fi network</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Enable device encryption and use a screen lock with a strong PIN</span></div>
+        <div class="check-item"><div class="check-box" onclick="this.classList.toggle('checked')"></div><span>Back up important data to a secure, encrypted cloud service regularly</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="resources-section fade-up">
+  <div class="resources-header">
+    <div style="font-size:0.68rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--sand-light);margin-bottom:12px;">UAE Official Resources</div>
+    <h2 style="font-family:'Cormorant Garamond',serif;color:var(--white);font-size:2rem;font-weight:300;">Where to Report &amp; Get Help</h2>
+  </div>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <h4>UAE eCrime Portal</h4>
+      <p>The official UAE government portal for reporting cybercrime, online fraud, and digital threats. Available 24 hours.</p>
+      <a href="https://ecrime.ae" target="_blank">ecrime.ae &rarr;</a>
+    </div>
+    <div class="resource-card">
+      <h4>Dubai Police Cybercrime</h4>
+      <p>Report cyber incidents directly to Dubai Police's dedicated digital crime unit via their online reporting system.</p>
+      <a href="#">Dubai Police &mdash; 901 &rarr;</a>
+    </div>
+    <div class="resource-card">
+      <h4>TDRA &mdash; Telecom Regulator</h4>
+      <p>The UAE's Telecommunications and Digital Government Regulatory Authority oversees internet safety and data protection laws.</p>
+      <a href="#">TDRA Helpline: 800-TELECOM &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<footer class="page-footer">
+  <div>
+    <div class="footer-nav" style="margin-bottom:16px;">
+      <a href="home.html">Home</a>
+      <a href="food-waste2.html">Food Waste</a>
+      <a href="tourism2.html">Tourism</a>
+      <a href="traffic2.html">Traffic AI</a>
+    </div>
+    <p>Shaping a Smarter and Greener UAE &mdash; 2025</p>
+  </div>
+  <a href="home.html" class="home-link">
+    <div class="np-arrow">&larr;</div>
+    <div>
+      <span class="np-label">Back to</span>
+      <span class="np-title">Home</span>
+    </div>
+  </a>
+</footer>
+
+<script>
+const feedback={
+  q1:{correct:"Correct. The sender domain ends in -verify.com — not the official emiratesnbd.com. Banks never ask for PINs by email. Always call the official number on the back of your card.",wrong:"Incorrect. This is a classic phishing attempt. The sender domain 'emiratesnbd-verify.com' is not a legitimate Emirates NBD address. Clicking the link could steal your credentials."},
+  q2:{correct:"Correct. Your mobile data with a VPN is always safer than any public Wi-Fi network, regardless of how legitimate it appears. Public networks can be cloned or monitored.",wrong:"Incorrect. Public Wi-Fi networks — even in large shopping centres — can be spoofed or monitored by attackers. Always use mobile data for sensitive logins."},
+  q3:{correct:"Correct. This is called 'credential stuffing'. If any service you use suffers a data breach, attackers will immediately test that password on banking, email, and other accounts.",wrong:"Incorrect. Reusing passwords is one of the most dangerous habits online. A breach of any one service exposes all your accounts that share the same password."},
+};
+
+function answer(qId, btn, isCorrect, fbId) {
+  const opts = document.querySelectorAll(`#${qId}-opts .q-option`);
+  opts.forEach(o => { o.disabled = true; });
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = document.getElementById(fbId);
+  fb.textContent = isCorrect ? feedback[qId].correct : feedback[qId].wrong;
+  fb.className = `q-feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+}
+
+const obs=new IntersectionObserver(e=>{e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
